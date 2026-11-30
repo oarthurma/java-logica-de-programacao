@@ -21,16 +21,27 @@ public class vetor9 {
 		
 		int quantidadeLucroMenorQue10 = 0;
 		int quantidadeLucroEntre10e20 = 0;
-		int quantidadeLucroMaiorQue20;
+		int quantidadeLucroMaiorQue20 = 0;
 		
 		
 		
 		for (int i=0; i<N; i++) {
 			double valorLucro = precosDeVenda[i] - precosDeCompra[i];
 			double porcentagemLucro = valorLucro * 100 / precosDeCompra[i];
-				if(porcentagemLucro < 10.0) {
+				
+			if(porcentagemLucro < 10.0) {
 					quantidadeLucroMenorQue10++;
-					System.out.printf("Lucro abaixo de 10%%: %.0f%n", quantidadeLucroMenorQue10);
+					System.out.println("Lucro abaixo de 10%: " + quantidadeLucroMenorQue10);
+				} 
+				
+			if (porcentagemLucro >= 10.0 && porcentagemLucro <= 20.0) {
+					quantidadeLucroEntre10e20++;
+					System.out.println("Lucro entre 10% e 20%: " + quantidadeLucroEntre10e20);
+				} 
+				
+			if (porcentagemLucro > 20.0) {
+					quantidadeLucroMaiorQue20++;
+					System.out.println("Lucro acima de 20%: " + quantidadeLucroMaiorQue20);
 				}
 		}
 		
