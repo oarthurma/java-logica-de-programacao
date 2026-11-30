@@ -4,50 +4,60 @@ import java.util.Scanner;
 public class vetor9 {
 
 	public static void main(String[] args) {
+		
 		Locale.setDefault(Locale.US);
 		Scanner sc = new Scanner(System.in);
 		
 		int N = sc.nextInt();
 		
-		String[] comidas = new String[N];
-		double[] precosDeCompra = new double[N];
-		double[] precosDeVenda = new double[N];
+		String[] nomes = new String[N];
+		double[] compra = new double[N];
+		double[] venda = new double[N];
 		
 		for (int i=0; i<N; i++) {
-			comidas[i] = sc.next();
-			precosDeCompra[i] = sc.nextDouble();
-			precosDeVenda[i] = sc.nextDouble();
+			nomes[i] = sc.next();
+			compra[i] = sc.nextDouble();
+			venda[i] = sc.nextDouble();
 		}
 		
-		int quantidadeLucroMenorQue10 = 0;
-		int quantidadeLucroEntre10e20 = 0;
-		int quantidadeLucroMaiorQue20 = 0;
-		
-		
+		int contAbaixoDe10 = 0;
+		int contEntre10E20 = 0;
+		int contAcimaDe20 = 0;
 		
 		for (int i=0; i<N; i++) {
-			double valorLucro = precosDeVenda[i] - precosDeCompra[i];
-			double porcentagemLucro = valorLucro * 100 / precosDeCompra[i];
+			
+			double lucro = venda[i] - compra[i];
+			
+			double porcentagemDeLucro = lucro / compra[i] * 100.0;
 				
-			if(porcentagemLucro < 10.0) {
-					quantidadeLucroMenorQue10++;
-					System.out.println("Lucro abaixo de 10%: " + quantidadeLucroMenorQue10);
-				} 
-				
-			if (porcentagemLucro >= 10.0 && porcentagemLucro <= 20.0) {
-					quantidadeLucroEntre10e20++;
-					System.out.println("Lucro entre 10% e 20%: " + quantidadeLucroEntre10e20);
-				} 
-				
-			if (porcentagemLucro > 20.0) {
-					quantidadeLucroMaiorQue20++;
-					System.out.println("Lucro acima de 20%: " + quantidadeLucroMaiorQue20);
-				}
+			if(porcentagemDeLucro < 10.0) {
+				contAbaixoDe10++;
+			} 
+			else if (porcentagemDeLucro <= 20.0) {
+				contEntre10E20++;
+			} 
+			else {
+				contAcimaDe20++;
+			}
 		}
+		
+		System.out.println("Lucro abaixo de 10%: " + contAbaixoDe10);
+		System.out.println("Lucro entre 10% e 20%: " + contEntre10E20);
+		System.out.println("Lucro acima de 20%: " + contAcimaDe20);
+		
+		double totalCompra = 0.0;
+		double totalVenda = 0.0;
+		for (int i=0; i<N; i++) {
+			totalCompra += compra[i];
+			totalVenda += venda[i];
+		}
+		
+		double totalLucro = totalVenda - totalCompra;
+		
+		System.out.printf("Valor total de compra: %.2f%n", totalCompra);
+		System.out.printf("Valor total de vanda: %.2f%n", totalVenda);
+		System.out.printf("Lucro total: %.2f%n", totalLucro);
 		
 		sc.close();
-		
-
 	}
-
 }
