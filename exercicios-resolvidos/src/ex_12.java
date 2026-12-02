@@ -18,10 +18,10 @@ public class ex_12 {
 		}
 		
 		for(int i=0; i<M; i++) {
-			System.out.println();
 			for(int j=0; j<N; j++) {
 				System.out.print(mat[i][j] + " ");
 			}
+			System.out.println();
 		}
 		
 		sc.close();
