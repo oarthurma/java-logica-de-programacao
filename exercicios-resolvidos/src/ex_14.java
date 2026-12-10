@@ -11,28 +11,27 @@ public class ex_14 {
 		int M = sc.nextInt();
 		int N = sc.nextInt();
 
-		double[][] mat = new double[M][N];
+		double[][] numeros = new double[M][N];
 
 		for (int i = 0; i < M; i++) {
 			for (int j = 0; j < N; j++) {
-				mat[i][j] = sc.nextDouble();
+				numeros[i][j] = sc.nextDouble();
 			}
 		}
 
-		double soma1 = 0;
+		double[] vet = new double[M];
 
-		for (int j = 0; j < N; j++) {
-			soma1 += mat[0][j];
+		for (int i = 0; i < M; i++) {
+			double soma = 0.0;
+			for (int j = 0; j < N; j++) {
+				soma += numeros[i][j];
+			}
+			vet[i] = soma;
 		}
-
-		System.out.printf("%.1f%n", soma1);
-
-		double soma2 = 0;
-		for (int j = 0; j < N; j++) {
-			soma2 += mat[1][j];
+		
+		for (int i=0; i<M;i++) {
+			System.out.printf("%.1f%n", vet[i]);
 		}
-
-		System.out.printf("%.1f%n", soma2);
 
 		sc.close();
 
